@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Pro - Poultry Medicine & Vaccine Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Medical Blue & Green Medical Theme */
+            --primary-blue: #1e40af;
+            --secondary-green: #10b981;
+            --medical-white: #f8fafc;
+            --dark-bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --success-green: #059669;
+            --warning-orange: #dc2626;
+            
+            /* Animations */
+            --glow-blue: 0 0 20px rgba(30, 64, 175, 0.5);
+            --glow-green: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           LOADING SCREEN
+        ======================================== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        /* Added class to hide loader via JS */
+        .loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16,185,129,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(30,64,175,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(5,150,105,0.2) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--secondary-green), white, var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(var(--glow-green)); }
+            to { filter: drop-shadow(var(--glow-blue)); }
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--secondary-green), #059669);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(16,185,129,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(16,185,129,0.6);
+        }
+
+        .btn-secondary {
+            padding: 1.2rem 2.5rem;
+            background: transparent;
+            color: white;
+            border: 2px solid var(--secondary-green);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-green);
+            transform: translateY(-5px);
+        }
+
+        /* Fixed: Added Bottle Float Animation */
+        @keyframes bottleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* ========================================
+           FLOATING CHICKEN ANIMATIONS
+        ======================================== */
+        .floating-chickens {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chicken {
+            position: absolute;
+            width: 100px;
+            height: 80px;
+            background: linear-gradient(145deg, #ffeb99, #ffd966);
+            border-radius: 50px 50px 20px 20px;
+            animation: chickenFloat 8s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(255,235,153,0.4);
+        }
+
+        .chicken::before {
+            content: '🐣';
+            position: absolute;
+            font-size: 2.5rem;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .chicken:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .chicken:nth-child(2) { top: 50%; right: 15%; animation-delay: 2s; animation-duration: 10s; }
+        .chicken:nth-child(3) { bottom: 30%; left: 5%; animation-delay: 4s; }
+
+        @keyframes chickenFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-40px) rotate(5deg); }
+        }
+
+        /* ========================================
+           MEDICINE CARDS SECTION
+        ======================================== */
+        .medicines-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .medicines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .medicine-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            border-color: var(--secondary-green);
+        }
+
+        .medicine-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--glow-blue);
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .medicine-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-green);
+        }
+
+        .medicine-desc {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .dosage-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(16,185,129,0.2);
+            color: var(--secondary-green);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           VACCINE SCHEDULE
+        ======================================== */
+        .vaccine-section {
+            padding: 6rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            max-width: 1000px;
+            margin: 4rem auto 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--secondary-green));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 3rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -37px;
+            top: 0.5rem;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--secondary-green), var(--primary-blue));
+            border: 4px solid var(--medical-white);
+            border-radius: 50%;
+            box-shadow: var(--glow-green);
+            animation: dotPulse 2s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: var(--glow-green); }
+            50% { box-shadow: 0 0 30px rgba(16,185,129,0.8); }
+        }
+
+        .vaccine-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        /* ========================================
+           RESPONSIVE & SCROLLBAR
+        ======================================== */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .medicines-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary-blue), var(--secondary-green));
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <h2 style="margin-top: 2rem; font-family: 'Orbitron', monospace; font-size: 1.5rem;">Initializing VetCare Pro...</h2>
+        <p style="margin-top: 1rem; opacity: 0.8;">Poultry Health Management System</p>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="floating-chickens">
+            <div class="chicken"></div>
+            <div class="chicken"></div>
+            <div class="chicken"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>VetCare Pro</h1>
+                <p>Advanced Poultry Medicine & Vaccine Management System. Ensure optimal health for your flock with our comprehensive treatment protocols and vaccination schedules.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('medicines')">
+                        <i class="fas fa-pills"></i> Medicine Guide
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('vaccines')">
+                        <i class="fas fa-syringe"></i> Vaccine Schedule
+                    </button>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 400px; height: 400px; margin: 0 auto; position: relative;">
+                    <div style="
+                        position: absolute;
+                        top: 50px; left: 100px;
+                        width: 200px; height: 250px;
+                        background: linear-gradient(145deg, #ffeb99, #ffd966);
+                        border-radius: 30px 30px 80px 80px;
+                        box-shadow: 0 20px 40px rgba(255,235,153,0.4);
+                        animation: bottleFloat 4s ease-in-out infinite;
+                    "></div>
+                    <div style="
+                        position: absolute;
+                        top: 20px; left: 150px;
+                        width: 100px; height: 100px;
+                        background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+                        border-radius: 50%;
+                        display: flex; align-items: center; justify-content: center;
+                        font-size: 2rem;
+                        box-shadow: var(--glow-blue);
+                    ">💉</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="medicines" class="medicines-section">
+        <div class="section-header">
+            <h2 class="section-title">🐔 Poultry Medicine Guide</h2>
+            <p class="section-subtitle">Comprehensive treatment protocols for common poultry diseases with precise dosages and administration methods.</p>
+        </div>
+        
+        <div class="medicines-grid">
+            <div class="medicine-card">
+                <div class="medicine-icon">
+                    <i class="fas fa-bacteria"></i>
+                </div>
+                <h3 class="medicine-name">Antibiotics</h3>
+                <p class="medicine-desc">Broad-spectrum antibiotics for bacterial infections like CRD, cholera, and salmonella. Essential for flock health maintenance.</p>
+                <span class="dosage-tag">0.5ml/L water | 5 days</span>
+            </div>
+            
+            <div class="medicine-card">
+                <div class="medicine-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3 class="medicine-name">Antiviral</h3>
+                <p class="medicine-desc">Newcastle Disease and Gumboro virus protection. Boosts immunity and reduces mortality rates significantly.</p>
+                <span class="dosage-tag">1ml/10 birds | Oral</span>
+            </div>
+            
+            <div class="medicine-card">
+                <div class="medicine-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <h3 class="medicine-name">Vitamins</h3>
+                <p class="medicine-desc">Multivitamins to support rapid growth and recover from heat stress or environmental changes.</p>
+                <span class="dosage-tag">2g/L water | 3 days</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="vaccines" class="vaccine-section">
+        <div class="section-header">
+            <h2 class="section-title">📅 Vaccination Timeline</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="vaccine-card">
+                    <h3 class="text-xl font-bold text-emerald-400">Day 1-5</h3>
+                    <h2 class="text-2xl font-bold">ND + IB Vaccine</h2>
+                    <p class="opacity-70 mt-2">Prevention against Newcastle Disease and Infectious Bronchitis via eye drops.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="vaccine-card">
+                    <h3 class="text-xl font-bold text-emerald-400">Day 10-12</h3>
+                    <h2 class="text-2xl font-bold">Gumboro (IBD)</h2>
+                    <p class="opacity-70 mt-2">First dose of IBD vaccine administered through drinking water.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Loading Screen Hide Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loader.classList.add('loader-hidden');
+            }, 1000); // 1 second loader dikhega
+        });
+
+        // 2. Smooth Scroll Logic for Buttons
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
